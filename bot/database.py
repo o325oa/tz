@@ -22,7 +22,6 @@ class Database:
         date_to = date_filter.get('date_to')
         threshold = intent_data.get('threshold')
 
-        # строки вместо date, если нужно
         if date_from and not isinstance(date_from, str):
             date_from = date_from.strftime('%Y-%m-%d')
         if date_to and not isinstance(date_to, str):

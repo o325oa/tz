@@ -13,7 +13,6 @@ def load_data():
     )
     cur = conn.cursor()
 
-    # Читаем JSON
     json_path = Path(__file__).parent.parent / "data" / "videos.json"
     with open(json_path, "r", encoding="utf-8") as f:
         raw = json.load(f)
@@ -21,7 +20,6 @@ def load_data():
     videos = raw["videos"]
     print(f"Загружаем {len(videos)} видео...")
 
-    # Вставляем видео
     for i, video in enumerate(videos):
         cur.execute(
             """
@@ -55,7 +53,6 @@ def load_data():
         if i and i % 500 == 0:
             print(f"  вставлено {i} видео...")
 
-    # Вставляем снапшоты
     total_snapshots = 0
     for video in videos:
         snapshots = video.get("snapshots", [])

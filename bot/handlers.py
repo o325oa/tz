@@ -24,12 +24,9 @@ async def start_handler(message: Message):
 async def analytics_handler(message: Message):
     try:
         await message.answer("🔄 Обрабатываю...")
-        
-        # Парсим запрос
         intent = parse_intent(message.text)
         intent_dict = intent.model_dump()
         
-        # Выполняем запрос
         result = await db.process_intent(intent_dict)
         
         await message.answer(f"**{result}**\n\nПопробуй другой вопрос!", parse_mode="Markdown")
